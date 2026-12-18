@@ -141,7 +141,7 @@ img{display:block;max-width:100%}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:100;background:rgba(3,6,11,.95);display:none;align-items:center;justify-content:center;padding:40px}
 .lb.show{display:flex}
-.lb img{max-width:92vw;max-height:86vh;border-radius:10px;box-shadow:0 30px 100px rgba(0,0,0,.7)}
+.lb img{width:auto;height:auto;max-width:92vw;max-height:86vh;object-fit:contain;border-radius:10px;box-shadow:0 30px 100px rgba(0,0,0,.7)}
 .lb .x{position:absolute;top:24px;right:32px;font-size:34px;color:#fff;cursor:pointer;opacity:.8;line-height:1}
 
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
