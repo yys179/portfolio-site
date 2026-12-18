@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>韦光辉 · 项目作品集</title>
+<style>
+  :root{
+    --bg:#05070c; --card:rgba(255,255,255,.035); --line:rgba(255,255,255,.09);
+    --tx:#eef1f7; --tx2:#9aa3b5; --tx3:#697288;
+    --c1:#8b6cff; --c2:#4f86ff; --c3:#00c2d9; --c4:#ffa454;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{
+    background:var(--bg); color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    min-height:100vh; min-height:100dvh; padding:24px; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 背景光晕 */
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bg i{position:absolute;display:block;border-radius:50%;filter:blur(90px);opacity:.28}
+  .bg i:nth-child(1){width:min(520px,90vw);height:min(520px,90vw);background:var(--c1);top:-180px;left:-120px}
+  .bg i:nth-child(2){width:460px;height:460px;background:var(--c2);bottom:-160px;right:-100px}
+  .bg i:nth-child(3){width:360px;height:360px;background:var(--c3);top:40%;left:55%;opacity:.16}
+  .grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:44px 44px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%)}
+  .wrap{position:relative;z-index:1;width:100%;max-width:940px}
+
+  /* 顶部标识 */
+  .brand{display:flex;align-items:center;gap:13px;margin-bottom:38px}
+  .logo{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--c1),var(--c2));font-weight:800;font-size:19px;color:#fff;
+    box-shadow:0 8px 30px rgba(139,108,255,.35)}
+  .brand .who{font-size:13px;color:var(--tx2);line-height:1.5}
+  .brand .who b{display:block;font-size:15px;color:var(--tx);font-weight:700}
+
+  .head{text-align:center;margin-bottom:38px}
+  .head .kicker{display:inline-block;font-size:11px;letter-spacing:.22em;color:var(--c3);
+    border:1px solid rgba(0,194,217,.3);border-radius:100px;padding:6px 15px;margin-bottom:20px;font-weight:600}
+  .head h1{font-size:clamp(30px,6vw,50px);line-height:1.15;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+  .head h1 em{font-style:normal;background:linear-gradient(100deg,var(--c1),var(--c2) 55%,var(--c3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .head p{color:var(--tx2);font-size:14px;margin:0;line-height:1.7}
+
+  /* 自动检测状态 */
+  .detect{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px auto 30px;
+    font-size:12.5px;color:var(--tx3)}
+  .detect .dot{width:7px;height:7px;border-radius:50%;background:var(--c3);
+    box-shadow:0 0 0 0 rgba(0,194,217,.5);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,194,217,.5)}70%{box-shadow:0 0 0 12px rgba(0,194,217,0)}100%{box-shadow:0 0 0 0 rgba(0,194,217,0)}}
+  .detect b{color:var(--tx);font-weight:600}
+  .detect .bar{width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+  .detect .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--c3));animation:fill 3s ease forwards}
+  @keyframes fill{to{width:100%}}
+
+  /* 两个版本卡片 */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{position:relative;display:block;text-decoration:none;color:inherit;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px;
+    transition:.25s ease;overflow:hidden}
+  .card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.055)}
+  .card::after{content:"";position:absolute;inset:0;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;
+    background:radial-gradient(400px circle at 80% 0%,var(--glow),transparent 60%)}
+  .card:hover::after{opacity:.5}
+  .card.rec{border-color:rgba(0,194,217,.4)}
+  .card.rec::before{content:"推荐";position:absolute;top:16px;right:16px;font-size:10px;font-weight:700;
+    letter-spacing:.05em;color:#04141a;background:var(--c3);border-radius:100px;padding:4px 10px}
+  .card .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px;
+    background:linear-gradient(135deg,var(--glow),transparent)}
+  .card .ic svg{width:26px;height:26px;stroke:var(--glow2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card h2{font-size:21px;margin:0 0 8px;font-weight:750}
+  .card .sub{font-size:12px;color:var(--c3);font-weight:600;letter-spacing:.06em;margin-bottom:12px}
+  .card p{font-size:13px;color:var(--tx2);line-height:1.7;margin:0 0 20px}
+  .card .go{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--tx);font-weight:600}
+  .card .go svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .25s}
+  .card:hover .go svg{transform:translateX(4px)}
+  .card.mobile{--glow:rgba(139,108,255,.35);--glow2:#b9a6ff}
+  .card.desktop{--glow:rgba(0,194,217,.3);--glow2:#5fe0ea}
+
+  /* 项目预览 */
+  .proj{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .proj a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:16px 12px;transition:.2s}
+  .proj a:hover{background:rgba(255,255,255,.06);transform:translateY(-3px)}
+  .proj .n{font-size:11px;font-weight:800;letter-spacing:.1em;margin-bottom:9px}
+  .proj .t{font-size:12.5px;color:var(--tx);font-weight:600;line-height:1.4}
+  .proj .d{font-size:10.5px;color:var(--tx3);margin-top:6px;line-height:1.4}
+  .proj a:nth-child(1) .n{color:var(--c1)}.proj a:nth-child(2) .n{color:var(--c2)}
+  .proj a:nth-child(3) .n{color:var(--c3)}.proj a:nth-child(4) .n{color:var(--c4)}
+
+  .foot{text-align:center;margin-top:30px;font-size:11px;color:var(--tx3)}
+
+  @media(max-width:640px){
+    .cards{grid-template-columns:1fr}
+    .proj{grid-template-columns:1fr 1fr}
+    .card.rec::before{top:14px;right:14px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<div class="grid"></div>
+
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">WG</div>
+    <div class="who"><b>韦光辉</b>项目作品集 · 2026</div>
+  </div>
+
+  <div class="head">
+    <span class="kicker">PORTFOLIO · 4 PROJECTS</span>
+    <h1>四个项目，<em>一条成长线</em></h1>
+    <p>从 Android 应用开发到 3D 具身智能体，从 FPGA 信号处理到全栈刷题 App。<br>正在为你匹配最合适的浏览体验…</p>
+  </div>
+
+  <div class="detect" id="detect">
+    <span class="dot"></span>
+    <span>识别到 <b id="devType">设备</b>，即将进入</span>
+    <span class="bar"><i></i></span>
+  </div>
+
+  <div class="cards">
+    <a class="card mobile" id="cardMobile" href="h5.html">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+      <div class="sub">H5 · MOBILE</div>
+      <h2>移动端版本</h2>
+      <p>单列流式布局，适配手机屏幕。图片画廊、数据高亮、点击放大，随时随地浏览。</p>
+      <span class="go">进入移动版 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="card desktop" id="cardDesktop" href="pc.html">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <div class="sub">DESKTOP · WIDE</div>
+      <h2>桌面端版本</h2>
+      <p>宽屏双栏排版，横向图文叙事。完整呈现功能清单、技术实现与图片佐证。</p>
+      <span class="go">进入桌面版 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+
+  <div class="proj">
+    <a href="h5.html#pet"><div class="n">01 / PET</div><div class="t">3D 具身智能桌面宠物</div><div class="d">四层架构 · 权限内核 · L3 进化</div></a>
+    <a href="h5.html#tike"><div class="n">02 / TIKE</div><div class="t">题刻·公 公考刷题 App</div><div class="d">HarmonyOS + NestJS 全栈</div></a>
+    <a href="h5.html#android"><div class="n">03 / ANDROID</div><div class="t">Android 应用合集 + 后端</div><div class="d">C/S 架构 · Servlet 联调</div></a>
+    <a href="h5.html#fpga"><div class="n">04 / FPGA</div><div class="t">FIR 数字滤波器设计</div><div class="d">Verilog · VGA 波形显示</div></a>
+  </div>
+
+  <div class="foot">页面自动识别设备类型，也可手动选择任意版本浏览</div>
+</div>
+
+<script>
+(function(){
+  var ua = navigator.userAgent || '';
+  var isMobile = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Windows Phone/i.test(ua)
+              || ( /iPad/i.test(ua) ) 
+              || ( !/Macintosh/i.test(ua) && window.innerWidth <= 820 );
+  var typeEl = document.getElementById('devType');
+  var target = isMobile ? 'h5.html' : 'pc.html';
+  var label = isMobile ? '移动设备' : '桌面设备';
+  typeEl.textContent = label;
+  document.getElementById(isMobile ? 'cardMobile' : 'cardDesktop').classList.add('rec');
+
+  // 3 秒后自动跳转；用户点击任意卡片或链接则取消
+  var timer = setTimeout(function(){ window.location.href = target; }, 3000);
+  function cancel(){ clearTimeout(timer); }
+  document.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ cancel(); });
+  });
+  // 鼠标/触摸活动也取消自动跳转，避免打断阅读
+  ['mousedown','touchstart','wheel','keydown'].forEach(function(ev){
+    window.addEventListener(ev, cancel, {once:true, passive:true});
+  });
+})();
+</script>
+</body>
+</html>

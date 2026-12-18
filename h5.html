@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>韦光辉 · 项目作品集（H5）</title>
+<style>
+:root{
+  --bg:#0a0e17; --bg2:#0d1320; --card:#121a2b; --card2:#161f33;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.14);
+  --tx:#e9edf7; --tx2:#a4aec4; --tx3:#6f7b95;
+  --c1:#7b5cff; --c2:#4f7cff; --c3:#00b8d4; --c4:#ff9f43;
+  --grad:linear-gradient(120deg,#7b5cff,#4f7cff 55%,#00d4ff);
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.7; overflow-x:hidden; font-size:15px;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative; padding:64px 22px 46px; overflow:hidden;
+  background:radial-gradient(900px 500px at 15% -10%,rgba(123,92,255,.22),transparent 60%),
+             radial-gradient(700px 500px at 110% 10%,rgba(0,212,255,.16),transparent 55%),
+             var(--bg2);
+  border-bottom:1px solid var(--line);
+}
+.hero::before{
+  content:""; position:absolute; width:min(520px,90vw); height:min(520px,90vw); border-radius:50%;
+  right:-40%; top:-40%; border:1px solid rgba(255,255,255,.06);
+}
+.hero .wrap{position:relative;max-width:720px;margin:0 auto}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;
+  color:var(--tx2);text-transform:uppercase;border:1px solid var(--line2);
+  padding:7px 14px;border-radius:100px;background:rgba(255,255,255,.03)
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#38d39f;box-shadow:0 0 10px #38d39f}
+.hero h1{font-size:clamp(36px,9vw,54px);line-height:1.12;margin:22px 0 6px;font-weight:800;letter-spacing:-.02em}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:16px;color:var(--tx2);margin-bottom:4px}
+.hero .role{font-size:13.5px;color:var(--tx3);margin-top:12px}
+.hero .quote{
+  margin-top:24px;padding:16px 18px;border-left:3px solid var(--c1);
+  background:linear-gradient(90deg,rgba(123,92,255,.12),transparent);
+  border-radius:0 12px 12px 0;color:var(--tx2);font-size:14px
+}
+.overview{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:28px}
+.ov{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px}
+.ov b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.ov span{font-size:12px;color:var(--tx3)}
+.ov:nth-child(1) b{color:#9b86ff}.ov:nth-child(2) b{color:#6ea0ff}
+.ov:nth-child(3) b{color:#38d0e0}.ov:nth-child(4) b{color:#ffb86c}
+
+/* ===== nav ===== */
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,14,23,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.nav .in::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;font-size:13px;color:var(--tx2);padding:7px 13px;border-radius:100px;border:1px solid var(--line);white-space:nowrap}
+.nav a.on{color:#fff;border-color:transparent;background:var(--grad)}
+
+/* ===== sections ===== */
+main{max-width:720px;margin:0 auto;padding:8px 18px 60px}
+.project{padding:52px 0 20px;border-bottom:1px solid var(--line)}
+.project:last-child{border-bottom:0}
+.phead{position:relative}
+.pnum{
+  position:absolute;right:0;top:-6px;font-size:clamp(48px,12vw,76px);font-weight:900;line-height:1;
+  color:rgba(255,255,255,.045);letter-spacing:-.05em
+}
+.pmeta{font-size:12px;letter-spacing:.08em;color:var(--tx3);text-transform:uppercase}
+.phead h2{font-size:26px;line-height:1.25;margin:8px 0 12px;font-weight:800;letter-spacing:-.01em}
+.p1 .phead h2 .hl{color:#9b86ff}.p2 .phead h2 .hl{color:#6ea0ff}
+.p3 .phead h2 .hl{color:#38d0e0}.p4 .phead h2 .hl{color:#ffb86c}
+.plead{color:var(--tx2);font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-size:11.5px;color:var(--tx2);border:1px solid var(--line2);background:rgba(255,255,255,.04);padding:5px 11px;border-radius:100px}
+.p1 .tag{border-color:rgba(123,92,255,.3)}.p2 .tag{border-color:rgba(79,124,255,.3)}
+.p3 .tag{border-color:rgba(0,184,212,.3)}.p4 .tag{border-color:rgba(255,159,67,.3)}
+
+.block{margin-top:30px}
+.block h3{
+  font-size:14px;letter-spacing:.05em;color:var(--tx);display:flex;align-items:center;gap:9px;margin-bottom:14px
+}
+.block h3::before{content:"";width:4px;height:15px;border-radius:3px;background:var(--c2)}
+.p1 .block h3::before{background:var(--c1)}.p2 .block h3::before{background:var(--c2)}
+.p3 .block h3::before{background:var(--c3)}.p4 .block h3::before{background:var(--c4)}
+
+/* features */
+.feats{display:grid;gap:10px}
+.feat{
+  display:flex;gap:13px;background:var(--card);border:1px solid var(--line);
+  border-radius:13px;padding:14px
+}
+.feat .fi{
+  flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:#fff;background:var(--grad)
+}
+.p2 .feat .fi{background:linear-gradient(120deg,#4f7cff,#00b8d4)}
+.p3 .feat .fi{background:linear-gradient(120deg,#00b8d4,#38d39f)}
+.p4 .feat .fi{background:linear-gradient(120deg,#ff9f43,#ff6b6b)}
+.feat .fc b{display:block;font-size:14px;margin-bottom:3px}
+.feat .fc p{font-size:12.8px;color:var(--tx2);line-height:1.65}
+
+/* tech list */
+.tech{list-style:none;display:grid;gap:9px}
+.tech li{position:relative;padding-left:18px;font-size:13.4px;color:var(--tx2)}
+.tech li::before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--c2)}
+.p1 .tech li::before{background:var(--c1)}.p2 .tech li::before{background:var(--c2)}
+.p3 .tech li::before{background:var(--c3)}.p4 .tech li::before{background:var(--c4)}
+.tech li b{color:var(--tx);font-weight:600}
+
+/* gallery */
+.gallery{display:grid;gap:10px}
+.gallery.two{grid-template-columns:1fr 1fr}
+.gallery figure{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:13px;
+  overflow:hidden;cursor:zoom-in
+}
+.gallery img{width:100%;height:auto;display:block;background:#0a0e17}
+.gallery.two img{aspect-ratio:1/1;object-fit:cover;object-position:top}
+.gallery figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:18px 12px 9px;font-size:11.5px;color:#fff;
+  background:linear-gradient(transparent,rgba(6,9,16,.92))
+}
+.shot{aspect-ratio:9/16;object-fit:contain;object-position:top;margin:0 auto}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center}
+.stat b{display:block;font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.stat .u{font-size:15px;margin-left:2px}
+.stat span{font-size:11.5px;color:var(--tx3)}
+.p1 .stat b{color:#9b86ff}.p2 .stat b{color:#6ea0ff}
+.p3 .stat b{color:#38d0e0}.p4 .stat b{color:#ffb86c}
+
+/* footer */
+.foot{padding:44px 22px 60px;text-align:center;border-top:1px solid var(--line);background:var(--bg2)}
+.foot .q{max-width:640px;margin:0 auto 22px;font-size:15px;color:var(--tx2);line-height:1.9}
+.foot .sig{font-size:12px;color:var(--tx3)}
+.foot .sig b{color:var(--tx2)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(4,7,12,.94);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.show{display:flex}
+.lb img{max-width:100%;max-height:88vh;border-radius:10px;box-shadow:0 20px 80px rgba(0,0,0,.6)}
+.lb .x{position:absolute;top:18px;right:20px;font-size:28px;color:#fff;cursor:pointer;line-height:1;opacity:.8}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(min-width:600px){
+  .overview{grid-template-columns:repeat(4,1fr)}
+  .feats{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:640px){
+  .overview,.feats,.stats,.gallery.two{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i></i>PROJECT PORTFOLIO · 2026</span>
+    <h1>韦光辉<br><span class="g">把想法做成</span><br>真正跑起来的东西</h1>
+    <p class="sub">电子信息工程专业 · 从 AI 智能体到 FPGA 硬件的全栈实践</p>
+    <div class="role">四个独立项目 · 覆盖 系统架构 / 全栈应用 / C-S 联调 / Verilog 硬件</div>
+    <div class="quote">擅长把复杂问题拆成可执行的架构并做到落地——追求完整闭环与细节质量。</div>
+    <div class="overview">
+      <div class="ov"><b>04</b><span>独立工程项目</span></div>
+      <div class="ov"><b>4088</b><span>结构化真题</span></div>
+      <div class="ov"><b>25+</b><span>架构设计文档</span></div>
+      <div class="ov"><b>16</b><span>阶 FIR 滤波器</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav"><div class="in">
+  <a href="#pet">01 桌面宠物</a>
+  <a href="#tike">02 题刻·公</a>
+  <a href="#android">03 Android 合集</a>
+  <a href="#fpga">04 FPGA 滤波器</a>
+</div></nav>
+
+<main>
+
+<!-- ============ 01 桌面宠物 ============ -->
+<section class="project p1" id="pet">
+  <div class="phead reveal">
+    <span class="pnum">01</span>
+    <div class="pmeta">个人独立开发 · 2025.09 — 至今</div>
+    <h2>桌面宠物 · <span class="hl">3D 具身智能体</span></h2>
+    <p class="plead">常驻桌面的 3D 智能体，有身体、有记忆、有系统级操控能力，能修改自己的技能与策略，还能主动找人。定位不是「带皮肤的语音助手」，而是一台持续运行、有边界、可进化的存在。</p>
+    <div class="tags">
+      <span class="tag">Electron</span><span class="tag">three.js / VRM</span><span class="tag">Python 3.11</span>
+      <span class="tag">DeepSeek Harness</span><span class="tag">混合推理</span><span class="tag">L3 自我进化</span>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <h3>功能清单</h3>
+    <div class="feats">
+      <div class="feat"><span class="fi">01</span><div class="fc"><b>3D 具身形象</b><p>九尾狐 / 狐仙双形态变身，springbone 九尾物理、表情 blendShape、视线跟随；神经音色 TTS + 本地语音输入流式对话。</p></div></div>
+      <div class="feat"><span class="fi">02</span><div class="fc"><b>系统级操控</b><p>进程 / 服务 / 注册表 / 文件 / 网络栈 / 桌面对象读写；四级通道阶梯，办公场景 90%+ 无需键鼠。</p></div></div>
+      <div class="feat"><span class="fi">03</span><div class="fc"><b>任务编排与自动化</b><p>长任务、并发、抢占、断点续跑；持久 Todo；触发器 + 工作流 DSL + 预授权边界。</p></div></div>
+      <div class="feat"><span class="fi">04</span><div class="fc"><b>四层记忆系统</b><p>工作 / 情景 / 语义 / 技能记忆，向量检索，含固化算法与遗忘机制。</p></div></div>
+      <div class="feat"><span class="fi">05</span><div class="fc"><b>权限与安全内核</b><p>capability 模型 + 风险分级 + append-only 审计 + 快照回滚 + 急停；执行进程降权隔离。</p></div></div>
+      <div class="feat"><span class="fi">06</span><div class="fc"><b>L3 递归自我进化</b><p>技能 / 策略 / 架构可自改而内核冻结；适应度由接管率与成功率外部测量。</p></div></div>
+      <div class="feat"><span class="fi">07</span><div class="fc"><b>混合推理调度</b><p>本地 2B 模型跑热路径（&lt;200ms）+ 云端强模型做规划，含熔断降级与本地兜底。</p></div></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <h3>技术实现</h3>
+    <ul class="tech">
+      <li><b>四层架构</b>：表现 / 决策 / 能力 / 地基层，渲染与推理进程物理隔离；层间只传语义事件，所有副作用穿透权限内核无旁路。</li>
+      <li><b>UIA 世界模型</b>：数千节点原始 UI 树经降噪→折叠→语义化→截断，压成 1–4 KB 结构化清单，一份数据三处复用；三级元素寻址，失效绝不盲点坐标。</li>
+      <li><b>MCP 双轨制</b>：内置 Provider 做深度系统操控，MCP 适配器继承生态；第三方工具映射 capability 并降权沙箱，未映射默认不可调用。</li>
+      <li><b>延迟预算</b>：端到端开口 &lt;1.2s，3D 稳定 60fps，渲染线程永不等待网络；底座重构为 DeepSeek Harness，依赖内置、单端口跑通。</li>
+      <li><b>工程沉淀</b>：累计输出 25+ 份架构设计文档，覆盖架构 / 能力 / 记忆 / 进化 / 安全 / 具身 / 编排等。</li>
+    </ul>
+  </div>
+
+  <div class="block reveal">
+    <h3>图片佐证 · 形象概念设定</h3>
+    <div class="gallery two">
+      <figure><img src="assets/pet-fox-final.jpg" alt="狐仙形态最终定稿" loading="lazy" width="1024" height="1536"><figcaption>狐仙形态 · 最终定稿</figcaption></figure>
+      <figure><img src="assets/pet-fox-front.jpg" alt="狐仙正面立绘" loading="lazy" width="900" height="1350"><figcaption>狐仙 · 正面立绘</figcaption></figure>
+      <figure><img src="assets/pet-yae-miko.jpg" alt="八重神子服装形态" loading="lazy" width="900" height="1350"><figcaption>八重神子服装形态</figcaption></figure>
+      <figure><img src="assets/pet-nine-tails.jpg" alt="九尾狐形态" loading="lazy" width="900" height="600"><figcaption>九尾狐 · 形态设定</figcaption></figure>
+      <figure><img src="assets/pet-transform.jpg" alt="变身瞬间概念图" loading="lazy" width="900" height="600"><figcaption>变身瞬间 · 概念设定</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><b data-count="25">0</b><span>+ 架构设计文档</span></div>
+    <div class="stat"><b data-count="10">0</b><span>类内置 Provider</span></div>
+    <div class="stat"><b data-count="4">0</b><span>级操控通道</span></div>
+    <div class="stat"><b data-count="60">0</b><span>fps 稳定渲染</span></div>
+  </div>
+</section>
+
+<!-- ============ 02 题刻·公 ============ -->
+<section class="project p2" id="tike">
+  <div class="phead reveal">
+    <span class="pnum">02</span>
+    <div class="pmeta">个人独立开发 · 已上线 · 2026</div>
+    <h2>题刻·公 · <span class="hl">公考刷题 App</span></h2>
+    <p class="plead">全免费、无会员、无广告的公考刷题 App，独立完成 HarmonyOS 前端、NestJS 后端与自动化内容生产管线的全链路开发。</p>
+    <div class="tags">
+      <span class="tag">HarmonyOS ArkTS</span><span class="tag">NestJS 11</span><span class="tag">Prisma</span>
+      <span class="tag">MySQL / Redis</span><span class="tag">MinIO</span><span class="tag">内容管线</span>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <h3>功能清单</h3>
+    <div class="feats">
+      <div class="feat"><span class="fi">01</span><div class="fc"><b>五大空间</b><p>今日 / 题库 / 模考 / 报考 / 我的，覆盖从练题到选岗的完整备考路径。</p></div></div>
+      <div class="feat"><span class="fi">02</span><div class="fc"><b>练题闭环</b><p>即点即判、错题自动入本、错题重练答对自动掌握、答题卡与结果页。</p></div></div>
+      <div class="feat"><span class="fi">03</span><div class="fc"><b>全真模考</b><p>模拟考试 + 报告 + 模块分布 + 下一步学习建议。</p></div></div>
+      <div class="feat"><span class="fi">04</span><div class="fc"><b>报考选岗</b><p>岗位库 35 字段全映射，选岗引擎辅助决策。</p></div></div>
+      <div class="feat"><span class="fi">05</span><div class="fc"><b>联网社区</b><p>先审后发的内容审核机制。</p></div></div>
+      <div class="feat"><span class="fi">06</span><div class="fc"><b>跨端适配</b><p>手机 / 折叠屏 / 平板 / PC 一次开发，Token 单一来源深浅色主题，断点自适应。</p></div></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <h3>技术实现</h3>
+    <ul class="tech">
+      <li><b>前端</b>：HarmonyOS ArkTS Stage 模型，零第三方依赖；DevEco 6.0（API 22）编译通过，0 条告警，产出 1.14 MB HAP。</li>
+      <li><b>后端</b>：NestJS 11 + Prisma + MySQL + Redis + MinIO，Nginx 反代 + pm2 守护部署上线。</li>
+      <li><b>内容生产管线</b>：采集→提取→切题→对齐→校验→输出六步；题目卷自动识别 2 种版式，解析卷探测 4 种模式取匹配最多者。</li>
+      <li><b>五条质量红线</b>：题号连续性 / 选项完整性 / 答案合法性 / 解析非空 / 2-gram 对齐；校验不过不入库——「宁可少而准」。</li>
+    </ul>
+  </div>
+
+  <div class="block reveal">
+    <h3>图片佐证 · 品牌视觉</h3>
+    <div class="gallery two">
+      <figure><img src="assets/tike-wordmark.png" alt="题刻公品牌字标" loading="lazy" width="512" height="512"><figcaption>品牌字标</figcaption></figure>
+      <figure><img src="assets/tike-app-icon.png" alt="题刻公 App 图标" loading="lazy" width="1024" height="1024"><figcaption>App 图标</figcaption></figure>
+      <figure><img src="assets/tike-splash.png" alt="题刻公启动图标" loading="lazy" width="512" height="512"><figcaption>启动图标</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <h3>图片佐证 · 管理后台与数据看板</h3>
+    <div class="gallery">
+      <figure><img src="assets/tike-dashboard.png" alt="运营数据看板" loading="lazy" width="1414" height="907"><figcaption>运营看板 · 4204 道题 / 97% 解析率（点击放大）</figcaption></figure>
+      <figure><img src="assets/tike-questions.png" alt="题库管理后台" loading="lazy" width="1414" height="907"><figcaption>题库管理 · 分类 / 标签 / 审查（点击放大）</figcaption></figure>
+      <figure><img src="assets/tike-overview.png" alt="系统总览" loading="lazy" width="1414" height="907"><figcaption>系统总览 · 十大功能入口（点击放大）</figcaption></figure>
+      <figure><img src="assets/tike-dark.png" alt="深色模式" loading="lazy" width="1414" height="907"><figcaption>深色模式 · Token 主题切换（点击放大）</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><b data-count="4088">0</b><span>结构化题目</span></div>
+    <div class="stat"><b data-count="85"><span class="u">%</span></b><span>解析齐全率</span></div>
+    <div class="stat"><b data-count="83"><span class="u">%</span></b><span>校验错误下降</span></div>
+    <div class="stat"><b data-count="50">0</b><span>试卷成功产出</span></div>
+  </div>
+</section>
+
+<!-- ============ 03 Android 合集 ============ -->
+<section class="project p3" id="android">
+  <div class="phead reveal">
+    <span class="pnum">03</span>
+    <div class="pmeta">课程项目《移动应用开发技术》· 2026</div>
+    <h2>Android 应用合集 <span class="hl">+ Servlet 后端</span></h2>
+    <p class="plead">前后端两个工程分开开发，只以接口约定对接——C/S 架构前后端分离实践。任何一端单独完成都不算完成。</p>
+    <div class="tags">
+      <span class="tag">Java</span><span class="tag">Android</span><span class="tag">Servlet / Tomcat</span>
+      <span class="tag">HttpURLConnection</span><span class="tag">RecyclerView</span><span class="tag">JSON</span>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <h3>功能清单</h3>
+    <div class="feats">
+      <div class="feat"><span class="fi">01</span><div class="fc"><b>后端四类接口</b><p>频道 / 列表 / 详情 / 搜索，统一 code / msg / data 响应格式。</p></div></div>
+      <div class="feat"><span class="fi">02</span><div class="fc"><b>新闻客户端</b><p>频道栏动态获取、滚动分页加载、详情正文、搜索、三态提示与失败重试。</p></div></div>
+      <div class="feat"><span class="fi">03</span><div class="fc"><b>功能矩阵</b><p>新闻 / 计算器 / 名片 / 待办 / 2048 / 贪吃蛇 / 俄罗斯方块 / 聊天 / 网络诊断等 68 个工具。</p></div></div>
+      <div class="feat"><span class="fi">04</span><div class="fc"><b>联调排错</b><p>独立解决 404 / 500 / 乱码 / 超时 / 解析失败，掌握模拟器与真机两种联调方式。</p></div></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <h3>技术实现</h3>
+    <ul class="tech">
+      <li><b>后端</b>：Servlet + Tomcat；743 条新闻启动时载入内存不重复读文件；分页过滤真实生效；UTF-8 中文不乱码；参数越界取默认值；每请求输出日志。</li>
+      <li><b>客户端</b>：39 个 Java 类，minSdk 26；网络请求子线程执行回主线程刷新，页面销毁取消未完成请求；RecyclerView 分页维护状态。</li>
+      <li><b>接口设计</b>：列表与搜索返回结构完全相同，客户端复用同一套列表逻辑；id 不存在 404、参数非法 400、异常 500 统一约定。</li>
+    </ul>
+  </div>
+
+  <div class="block reveal">
+    <h3>图片佐证 · 真机截图</h3>
+    <div class="gallery two">
+      <figure><img src="assets/android-home.png" alt="应用合集首页" loading="lazy" width="1080" height="2424" class="shot"><figcaption>应用合集首页</figcaption></figure>
+      <figure><img src="assets/android-tools.png" alt="工具矩阵" loading="lazy" width="1080" height="2424" class="shot"><figcaption>工具矩阵 · 68 个工具</figcaption></figure>
+      <figure><img src="assets/android-network.png" alt="网络实验室" loading="lazy" width="1080" height="2424" class="shot"><figcaption>网络实验室 · DNS/HTTP 探测</figcaption></figure>
+      <figure><img src="assets/android-server.png" alt="服务器地址联调配置" loading="lazy" width="1080" height="2424" class="shot"><figcaption>服务器联调配置</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><b data-count="39">0</b><span>Java 类</span></div>
+    <div class="stat"><b data-count="5">0</b><span>类 Servlet 接口</span></div>
+    <div class="stat"><b data-count="743">0</b><span>新闻数据</span></div>
+    <div class="stat"><b data-count="68">0</b><span>工具模块</span></div>
+  </div>
+</section>
+
+<!-- ============ 04 FPGA ============ -->
+<section class="project p4" id="fpga">
+  <div class="phead reveal">
+    <span class="pnum">04</span>
+    <div class="pmeta">课程综合实验 · Terasic DE2-115 · 2026</div>
+    <h2>FPGA FIR 数字滤波器 <span class="hl">设计与波形显示</span></h2>
+    <p class="plead">基于 DE2-115 开发板的 FPGA 数字信号处理综合实验，用 Verilog HDL 从零实现 16 阶 FIR 低通滤波器，并在 VGA 上实时显示滤波前后双通道波形。配套 13 页交互式 HTML 演示。</p>
+    <div class="tags">
+      <span class="tag">Verilog HDL</span><span class="tag">Quartus II</span><span class="tag">Cyclone IV</span>
+      <span class="tag">FIR 滤波</span><span class="tag">DDS</span><span class="tag">VGA</span>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <h3>功能清单</h3>
+    <div class="feats">
+      <div class="feat"><span class="fi">01</span><div class="fc"><b>16 阶 FIR 低通滤波</b><p>窗函数法设计线性相位滤波器，Fs=10kHz / Fc=1kHz / 哈明窗，12 位定点系数。</p></div></div>
+      <div class="feat"><span class="fi">02</span><div class="fc"><b>DDS 信号源</b><p>24 位相位累加器 + 256 点正弦 ROM，输出 500Hz / 2kHz / 3kHz 及混频信号。</p></div></div>
+      <div class="feat"><span class="fi">03</span><div class="fc"><b>VGA 双通道波形</b><p>640×480@60Hz，上黄为滤波前、下绿为滤波后，经 ADV7123 DAC 输出。</p></div></div>
+      <div class="feat"><span class="fi">04</span><div class="fc"><b>LCD + LED 显示</b><p>LCD1602 显示滤波器参数与输入 / 输出幅值，红绿 LED 条形图对比。</p></div></div>
+      <div class="feat"><span class="fi">05</span><div class="fc"><b>拨码开关控制</b><p>SW[1:0] 选信号源、SW[2] 选高频、KEY[0] 复位，实时切换观察波形。</p></div></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <h3>技术实现</h3>
+    <ul class="tech">
+      <li><b>12 个 Verilog 模块</b>：top / dds / fir_filter / amp_detector / bin2bcd / hex7seg / lcd_ctrl / vga_ctrl / vga_display 等，分层清晰。</li>
+      <li><b>FIR 实现</b>：15 级移位寄存器 + 16 个并行乘法器与累加器；系数用 Python scipy 计算并量化为 12 位定点。</li>
+      <li><b>VGA 时序</b>：50MHz 二分频得 25MHz 像素时钟；字符单元 16 像素，用移位 + 按位与代替除法取模，规避长组合路径。</li>
+      <li><b>关键排错</b>：混频信号先扩展为 9 位相加再右移，否则 8 位溢出截断造成削顶、低频被过度衰减。</li>
+      <li><b>资源占用</b>：VGA 版本 6598 逻辑单元（约 6%）、148 引脚，远低于器件容量。</li>
+    </ul>
+  </div>
+
+  <div class="block reveal">
+    <h3>图片佐证 · 交互演示</h3>
+    <div class="gallery">
+      <figure><img src="assets/fpga-simulator.png" alt="FIR 滤波器交互模拟器" loading="lazy" width="1280" height="900"><figcaption>交互模拟器 · 双通道实时波形（点击放大）</figcaption></figure>
+      <figure><img src="assets/fpga-architecture.png" alt="系统结构框图" loading="lazy" width="1280" height="900"><figcaption>系统结构框图</figcaption></figure>
+      <figure><img src="assets/fpga-verilog.png" alt="Verilog 核心代码" loading="lazy" width="1280" height="900"><figcaption>Verilog 核心代码</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><b data-count="16">0</b><span>阶线性相位 FIR</span></div>
+    <div class="stat"><b data-count="38">0</b><span>2kHz 衰减 dB</span></div>
+    <div class="stat"><b data-count="60">0</b><span>3kHz 衰减 dB</span></div>
+    <div class="stat"><b data-count="6"><span class="u">%</span></b><span>逻辑单元占用</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="q">电子信息工程专业，擅长把复杂问题拆成可执行的架构并做到落地：从 AI 智能体的权限内核与混合推理、到已上线 App 的全栈开发与数据管线、再到 FPGA 上的 Verilog 硬件实现，追求完整闭环与细节质量。</p>
+  <p class="sig"><b>韦光辉</b> · Project Portfolio · 2026</p>
+</footer>
+
+<div class="lb" id="lb"><span class="x" id="lbx">×</span><img id="lbimg" src="" alt="预览" loading="lazy" width="1280" height="900"></div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg'), lbx=document.getElementById('lbx');
+  document.querySelectorAll('.gallery figure').forEach(function(fig){
+    fig.addEventListener('click',function(){
+      var im=fig.querySelector('img'); if(!im)return;
+      lbimg.src=im.src; lbimg.alt=im.alt||''; lb.classList.add('show');
+    });
+  });
+  function close(){lb.classList.remove('show');lbimg.src='';}
+  lbx.addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.reveal');
+  function setNum(el){var u=el.querySelector('.u');var s=u?u.outerHTML:'';el.textContent=el.dataset.count;if(u){var n=document.createElement('span');n.className='u';n.textContent=u.textContent;el.appendChild(n);}}
+  if(reduce||!('IntersectionObserver' in window)){
+    els.forEach(function(el){el.classList.add('in')});
+    document.querySelectorAll('[data-count]').forEach(setNum);
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        e.target.querySelectorAll('[data-count]').forEach(function(el){
+          if(el.dataset.done)return;el.dataset.done='1';
+          var target=parseInt(el.dataset.count,10),start=performance.now(),dur=1000;
+          var uEl=el.querySelector('.u'),suffix=uEl?uEl.outerHTML:'';
+          function tick(now){
+            var t=Math.min((now-start)/dur,1),v=Math.round(target*(1-Math.pow(1-t,3)));
+            el.textContent=v;
+            if(uEl){var n=document.createElement('span');n.className='u';n.textContent=uEl.textContent;el.appendChild(n);}
+            if(t<1)requestAnimationFrame(tick);
+            else{el.textContent=target;if(uEl){var f=document.createElement('span');f.className='u';f.textContent=uEl.textContent;el.appendChild(f);}}
+          }
+          requestAnimationFrame(tick);
+        });
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.1});
+  els.forEach(function(el){io.observe(el)});
+
+  var links=document.querySelectorAll('.nav a'),secs=document.querySelectorAll('.project');
+  var navio=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=document.querySelector('.nav a[href="#'+e.target.id+'"]');if(a)a.classList.add('on');}});
+  },{threshold:.3});
+  secs.forEach(function(s){navio.observe(s)});
+})();
+</script>
+</body>
+</html>
