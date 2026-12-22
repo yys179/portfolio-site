@@ -11,7 +11,7 @@
   --bg:#070b14; --bg2:#0b1120; --surface:#101a2e; --surface2:#14203a;
   --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.16);
   --tx:#eef2fb; --tx2:#a5b0c8; --tx3:#6c7a97;
-  --c1:#8b6dff; --c2:#5a8dff; --c3:#00cfe0; --c4:#ffab4a;
+  --c1:#8b6dff; --c2:#5a8dff; --c3:#00cfe0; --c4:#ffab4a; --c5:#43cf9b;
   --accent:var(--c1); --accent2:var(--c2);
   --grad:linear-gradient(120deg,#8b6dff,#5a8dff 52%,#00d4ff);
   --r:18px;
@@ -114,6 +114,7 @@ main{max-width:760px;margin:0 auto;padding:0 20px 40px}
 .pmeta::before{content:"";width:20px;height:2px;background:var(--accent)}
 .p1{--accent:var(--c1);--accent2:var(--c2)}.p2{--accent:var(--c2);--accent2:var(--c3)}
 .p3{--accent:var(--c3);--accent2:#3ee0a8}.p4{--accent:var(--c4);--accent2:#ff6b6b}
+.p5{--accent:var(--c5);--accent2:#1f9d78}
 
 .phead h2{font-size:clamp(24px,6.4vw,32px);line-height:1.24;margin:12px 0 14px;font-weight:900;letter-spacing:-.02em;position:relative}
 .phead h2 .hl{background:linear-gradient(120deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -121,6 +122,8 @@ main{max-width:760px;margin:0 auto;padding:0 20px 40px}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .tag{font-size:11px;color:var(--tx2);border:1px solid var(--line2);background:rgba(255,255,255,.035);padding:5px 12px;border-radius:100px;transition:all .2s}
 .tag:hover{color:#fff;border-color:var(--accent);transform:translateY(-2px)}
+.repo{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:9px 16px;border:1px solid rgba(67,207,155,.45);border-radius:100px;background:rgba(67,207,155,.08);color:#7ce8bd;font-size:12.5px;font-weight:700}
+.repo:active{transform:scale(.96)}
 
 /* 章节块 */
 .block{margin-top:34px}
@@ -225,10 +228,10 @@ main{max-width:760px;margin:0 auto;padding:0 20px 40px}
       <span class="line">真正跑起来的东西</span>
     </h1>
     <p class="sub">电子信息工程专业 · 从 AI 智能体到 FPGA 硬件的全栈实践</p>
-    <p class="role">四个独立项目，覆盖 系统架构 / 全栈应用 / C-S 联调 / Verilog 硬件</p>
+    <p class="role">五个独立项目，覆盖 系统架构 / 全栈应用 / C-S 联调 / 移动应用 / Verilog 硬件</p>
     <div class="quote">擅长把复杂问题拆成可执行的架构并做到落地 —— 追求完整闭环与细节质量。</div>
     <div class="overview">
-      <div class="ov"><b>04</b><span>独立工程项目</span></div>
+      <div class="ov"><b>05</b><span>独立工程项目</span></div>
       <div class="ov"><b>4088</b><span>结构化真题</span></div>
       <div class="ov"><b>25+</b><span>架构设计文档</span></div>
       <div class="ov"><b>16</b><span>阶 FIR 滤波器</span></div>
@@ -243,6 +246,7 @@ main{max-width:760px;margin:0 auto;padding:0 20px 40px}
   <a href="#tike">02 题刻·公</a>
   <a href="#android">03 Android 合集</a>
   <a href="#fpga">04 FPGA 滤波器</a>
+  <a href="#qingzhang">05 青账记账</a>
 </div></nav>
 
 <main>
@@ -482,10 +486,69 @@ main{max-width:760px;margin:0 auto;padding:0 20px 40px}
   </div>
 </section>
 
+<!-- ===== 05 青账记账 ===== -->
+<section class="project p5" id="qingzhang">
+  <div class="phead reveal">
+    <span class="pnum">05</span>
+    <div class="pmeta">课程考查《移动应用开发技术》· 单机版记账 App · 2026</div>
+    <h2>青账 · <span class="hl">离线记账 Android App</span></h2>
+    <p class="plead">完全离线的单机记账应用：不联网、不登录、不申请网络权限，账目、账户与统计全部保存在本机 SQLite。围绕 7 条业务规则设计，21 条手工验收用例逐条覆盖，金额统一以整数「分」存储，不出现浮点误差。</p>
+    <div class="tags">
+      <span class="tag">Kotlin 2.2</span><span class="tag">Jetpack Compose / Material 3</span><span class="tag">SQLiteOpenHelper</span>
+      <span class="tag">ViewModel</span><span class="tag">CSV / UTF-8 BOM</span><span class="tag">Android 7.0+</span>
+    </div>
+    <a class="repo" href="https://gitee.com/yys178/ndroidfinal20239921096guang" target="_blank" rel="noopener">Gitee 仓库 · 查看源码 →</a>
+  </div>
+
+  <div class="block reveal">
+    <h3>功能清单</h3>
+    <div class="feats">
+      <div class="feat"><span class="fi">01</span><div class="fc"><b>流水与统计</b><p>收支记账、编辑删除、按日期分组与月份切换；列表小计、月度汇总、分类占比、预算已用五处数字同源。</p></div></div>
+      <div class="feat"><span class="fi">02</span><div class="fc"><b>预算与账户</b><p>总预算与分类预算按月独立、跨月重置；资产 / 负债账户余额由流水实时聚合，信用卡还款资产负债同减而收支不变。</p></div></div>
+      <div class="feat"><span class="fi">03</span><div class="fc"><b>分类与周期</b><p>分类只停用不删除，历史账目仍显示原分类；周期规则自动补记，唯一约束拦截重复入账。</p></div></div>
+      <div class="feat"><span class="fi">04</span><div class="fc"><b>互转与对账</b><p>账户互转只改余额不计收支；输入实际余额生成调整记录，附批次号与来源备注，可按来源追溯。</p></div></div>
+      <div class="feat"><span class="fi">05</span><div class="fc"><b>导入与导出</b><p>导出带 UTF-8 BOM 的 CSV，Excel 中文不乱码；导入按指纹去重，校验失败整批回滚，前后金额与条数闭合。</p></div></div>
+      <div class="feat"><span class="fi">06</span><div class="fc"><b>离线与隐私</b><p>无网络权限，数据仅存应用私有目录；通过系统文件选择器备份，不申请存储权限，不上传任何数据。</p></div></div>
+    </div>
+  </div>
+
+  <div class="block reveal">
+    <h3>技术实现</h3>
+    <ul class="tech">
+      <li><b>分层架构</b>：Compose UI → ViewModel → 业务服务层 → DAO → SQLite；domain 层不依赖 Android API，5 组单元测试可离线运行。</li>
+      <li><b>金额精度</b>：原生 SQLiteOpenHelper 手写 SQL，金额统一以整数「分」存储与运算；7 张数据表、CHECK 约束、索引与事务保证一致性，杜绝浮点误差。</li>
+      <li><b>数字自洽</b>：余额、统计、预算全部由数据库聚合，不二次累加；改动任意一笔账目后，列表、小计、汇总、占比与预算同步更新。</li>
+      <li><b>叠加筛选</b>：关键词 / 日期 / 账户 / 分类 / 类型 / 金额 / 标签七条件动态 SQL，空值跳过、参数绑定防注入，空条件自动恢复本月全部账目。</li>
+      <li><b>导入指纹</b>：以日期、类型、金额分、账户、分类等字段生成 SHA-256 指纹，重复行跳过；CSV 转义保留逗号、引号与换行，混合导入逐行给出错误明细。</li>
+    </ul>
+  </div>
+
+  <div class="block reveal">
+    <h3>功能截图 · 模拟器实际运行</h3>
+    <div class="gallery two">
+      <figure><img src="assets/qingzhang-ledger.jpg" alt="青账流水页" loading="lazy" width="642" height="1419" class="shot"><figcaption>流水 · 月度汇总与每日小计</figcaption></figure>
+      <figure><img src="assets/qingzhang-stats.jpg" alt="青账统计页" loading="lazy" width="642" height="1419" class="shot"><figcaption>统计 · 分类占比与每日趋势</figcaption></figure>
+      <figure><img src="assets/qingzhang-budget.jpg" alt="青账预算页" loading="lazy" width="642" height="1419" class="shot"><figcaption>预算 · 总额与分类额度</figcaption></figure>
+      <figure><img src="assets/qingzhang-accounts.jpg" alt="青账账户管理" loading="lazy" width="642" height="1419" class="shot"><figcaption>账户管理 · 资产 / 负债余额</figcaption></figure>
+      <figure><img src="assets/qingzhang-categories.jpg" alt="青账分类管理" loading="lazy" width="642" height="1419" class="shot"><figcaption>分类管理 · 只停用不删除</figcaption></figure>
+      <figure><img src="assets/qingzhang-reconcile.jpg" alt="青账余额对账" loading="lazy" width="642" height="1419" class="shot"><figcaption>余额对账 · 批次号可追溯</figcaption></figure>
+      <figure><img src="assets/qingzhang-data.jpg" alt="青账导入与导出" loading="lazy" width="642" height="1419" class="shot"><figcaption>导入与导出 · BOM / 指纹去重</figcaption></figure>
+      <figure><img src="assets/qingzhang-tools.jpg" alt="青账工具页" loading="lazy" width="642" height="1419" class="shot"><figcaption>工具 · 周期 / 互转 / 对账 / 数据</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><b data-count="7">0</b><span>条业务规则</span></div>
+    <div class="stat"><b data-count="21">0</b><span>条手工验收用例</span></div>
+    <div class="stat"><b data-count="7">0</b><span>张 SQLite 数据表</span></div>
+    <div class="stat"><b data-count="5">0</b><span>组单元测试</span></div>
+  </div>
+</section>
+
 </main>
 
 <footer class="foot">
-  <p class="q">电子信息工程专业，擅长把复杂问题拆成可执行的架构并做到落地：从 AI 智能体的权限内核与混合推理，到公考 App 的全栈开发与数据管线，再到 FPGA 上的 Verilog 硬件实现，追求完整闭环与细节质量。</p>
+  <p class="q">电子信息工程专业，擅长把复杂问题拆成可执行的架构并做到落地：从 AI 智能体的权限内核与混合推理，到公考 App 的全栈开发与数据管线，再到离线记账 App 的数据一致性与 FPGA 上的 Verilog 硬件实现，追求完整闭环与细节质量。</p>
   <a class="cta" href="mailto:2126963040@qq.com">联系我 · 2126963040@qq.com <span>→</span></a>
   <p class="sig"><b>韦光辉</b> · Project Portfolio · 2026</p>
 </footer>

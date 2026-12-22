@@ -9,7 +9,7 @@
   --bg:#080b12; --bg2:#0c111c; --card:#111827; --card2:#151d2e;
   --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.15);
   --tx:#edf1f9; --tx2:#a7b1c7; --tx3:#6d7994;
-  --c1:#8b6cff; --c2:#4f86ff; --c3:#00c2d9; --c4:#ffa454;
+  --c1:#8b6cff; --c2:#4f86ff; --c3:#00c2d9; --c4:#ffa454; --c5:#43cf9b;
   --grad:linear-gradient(120deg,#8b6cff,#4f86ff 50%,#00d4ff);
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -76,14 +76,16 @@ img{display:block;max-width:100%}
 .project{padding:100px 0 40px;border-bottom:1px solid var(--line)}
 .ph{display:grid;grid-template-columns:120px 1fr;gap:30px;align-items:start;margin-bottom:50px}
 .ph .idx{font-size:clamp(52px,7vw,80px);font-weight:900;line-height:.9;letter-spacing:-.06em;opacity:.9}
-.p1 .ph .idx{color:#8b6cff}.p2 .ph .idx{color:#4f86ff}.p3 .ph .idx{color:#00c2d9}.p4 .ph .idx{color:#ffa454}
+.p1 .ph .idx{color:#8b6cff}.p2 .ph .idx{color:#4f86ff}.p3 .ph .idx{color:#00c2d9}.p4 .ph .idx{color:#ffa454}.p5 .ph .idx{color:#43cf9b}
 .ph .meta{font-size:12px;letter-spacing:.12em;color:var(--tx3);text-transform:uppercase}
 .ph h2{font-size:clamp(28px,3.6vw,44px);line-height:1.2;font-weight:800;letter-spacing:-.02em;margin:8px 0 14px}
 .ph .desc{font-size:16px;color:var(--tx2);max-width:820px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .tag{font-size:12px;color:var(--tx2);border:1px solid var(--line2);padding:5px 13px;border-radius:100px;background:rgba(255,255,255,.03)}
 .p1 .tag{border-color:rgba(139,108,255,.35)}.p2 .tag{border-color:rgba(79,134,255,.35)}
-.p3 .tag{border-color:rgba(0,194,217,.35)}.p4 .tag{border-color:rgba(255,164,84,.35)}
+.p3 .tag{border-color:rgba(0,194,217,.35)}.p4 .tag{border-color:rgba(255,164,84,.35)}.p5 .tag{border-color:rgba(67,207,155,.35)}
+.p5 .repo{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 17px;border:1px solid rgba(67,207,155,.4);border-radius:100px;font-size:13px;color:#6ee7bb;transition:.2s}
+.p5 .repo:hover{background:rgba(67,207,155,.12);border-color:#43cf9b;color:#fff}
 
 /* two column layout */
 .grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
@@ -92,7 +94,7 @@ img{display:block;max-width:100%}
 .block h3{font-size:14px;letter-spacing:.08em;color:var(--tx);display:flex;align-items:center;gap:10px;margin-bottom:18px}
 .block h3::before{content:"";width:5px;height:16px;border-radius:3px;background:var(--c2)}
 .p1 .block h3::before{background:var(--c1)}.p2 .block h3::before{background:var(--c2)}
-.p3 .block h3::before{background:var(--c3)}.p4 .block h3::before{background:var(--c4)}
+.p3 .block h3::before{background:var(--c3)}.p4 .block h3::before{background:var(--c4)}.p5 .block h3::before{background:var(--c5)}
 
 .feat{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
 .feat:last-child{border-bottom:0}
@@ -103,6 +105,7 @@ img{display:block;max-width:100%}
 .p2 .feat .fi{background:linear-gradient(120deg,#4f86ff,#00c2d9)}
 .p3 .feat .fi{background:linear-gradient(120deg,#00c2d9,#38d39f)}
 .p4 .feat .fi{background:linear-gradient(120deg,#ffa454,#ff6b6b)}
+.p5 .feat .fi{background:linear-gradient(120deg,#43cf9b,#1f9d78)}
 .feat b{display:block;font-size:15px;margin-bottom:3px}
 .feat p{font-size:13.5px;color:var(--tx2)}
 
@@ -110,7 +113,7 @@ img{display:block;max-width:100%}
 .tech li{position:relative;padding-left:20px;font-size:14px;color:var(--tx2)}
 .tech li::before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--c2)}
 .p1 .tech li::before{background:var(--c1)}.p2 .tech li::before{background:var(--c2)}
-.p3 .tech li::before{background:var(--c3)}.p4 .tech li::before{background:var(--c4)}
+.p3 .tech li::before{background:var(--c3)}.p4 .tech li::before{background:var(--c4)}.p5 .tech li::before{background:var(--c5)}
 .tech b{color:var(--tx);font-weight:600}
 
 /* gallery */
@@ -130,7 +133,7 @@ img{display:block;max-width:100%}
 .stat b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .stat .u{font-size:17px}
 .stat span{font-size:12px;color:var(--tx3)}
-.p1 .stat b{color:#b9a6ff}.p2 .stat b{color:#8fb4ff}.p3 .stat b{color:#5fe0ea}.p4 .stat b{color:#ffc08a}
+.p1 .stat b{color:#b9a6ff}.p2 .stat b{color:#8fb4ff}.p3 .stat b{color:#5fe0ea}.p4 .stat b{color:#ffc08a}.p5 .stat b{color:#6ee7bb}
 
 /* footer */
 .foot{padding:90px 0 70px;text-align:center}
@@ -179,6 +182,7 @@ img{display:block;max-width:100%}
     <a href="#tike"><span class="n">02</span> 题刻·公</a>
     <a href="#android"><span class="n">03</span> Android 合集</a>
     <a href="#fpga"><span class="n">04</span> FPGA 滤波器</a>
+    <a href="#qingzhang"><span class="n">05</span> 青账记账</a>
   </nav>
   <div class="foot"><b>把想法做成</b><br>真正跑起来的东西</div>
 </aside>
@@ -190,10 +194,10 @@ img{display:block;max-width:100%}
   <div class="wrap">
     <span class="eyebrow"><i></i>PROJECT PORTFOLIO · 2026</span>
     <h1>把想法做成<br><span class="g">真正跑起来的东西</span></h1>
-    <p class="sub">电子信息工程专业 · 四个独立项目，覆盖系统架构、全栈应用、前后端联调与 Verilog 硬件实现。</p>
-    <div class="lead">擅长把复杂问题拆成可执行的架构并做到落地——从 AI 智能体的权限内核与混合推理，到已上线 App 的全栈开发与数据管线，再到 FPGA 上的硬件实现，追求完整闭环与细节质量。</div>
+    <p class="sub">电子信息工程专业 · 五个独立项目，覆盖系统架构、全栈应用、前后端联调、移动应用与 Verilog 硬件实现。</p>
+    <div class="lead">擅长把复杂问题拆成可执行的架构并做到落地——从 AI 智能体的权限内核与混合推理，到已上线 App 的全栈开发与数据管线，再到离线记账 App 的数据一致性与 FPGA 上的硬件实现，追求完整闭环与细节质量。</div>
     <div class="ov">
-      <div><b>04</b><span>独立工程项目</span></div>
+      <div><b>05</b><span>独立工程项目</span></div>
       <div><b>4088</b><span>结构化真题</span></div>
       <div><b>25+</b><span>架构设计文档</span></div>
       <div><b>16</b><span>阶 FIR 滤波器</span></div>
@@ -441,8 +445,69 @@ img{display:block;max-width:100%}
   </div>
 </section>
 
+<!-- ============ 05 ============ -->
+<section class="project p5" id="qingzhang">
+  <div class="wrap">
+    <div class="ph reveal">
+      <div class="idx">05</div>
+      <div>
+        <div class="meta">课程考查《移动应用开发技术》· 单机版记账 App · 2026</div>
+        <h2>青账 · 离线记账 Android App</h2>
+        <p class="desc">完全离线的单机记账应用：不联网、不登录、不申请网络权限，账目、账户与统计全部保存在本机 SQLite。围绕 7 条业务规则设计，21 条手工验收用例逐条覆盖，金额统一以整数「分」存储，不出现浮点误差。</p>
+        <div class="tags"><span class="tag">Kotlin 2.2</span><span class="tag">Jetpack Compose / Material 3</span><span class="tag">SQLiteOpenHelper</span><span class="tag">ViewModel</span><span class="tag">CSV / UTF-8 BOM</span><span class="tag">Android 7.0+</span></div>
+        <a class="repo" href="https://gitee.com/yys178/ndroidfinal20239921096guang" target="_blank" rel="noopener">Gitee 仓库 · 查看源码 →</a>
+      </div>
+    </div>
+
+    <div class="grid2 rev">
+      <div>
+        <div class="block reveal">
+          <h3>图片佐证 · 模拟器运行截图</h3>
+          <div class="gallery two">
+            <figure class="tall"><img src="assets/qingzhang-ledger.jpg" alt="青账流水页" loading="lazy" width="642" height="1419"><figcaption>流水 · 月度汇总 / 每日小计 / 记一笔</figcaption></figure>
+            <figure class="tall"><img src="assets/qingzhang-stats.jpg" alt="青账统计页" loading="lazy" width="642" height="1419"><figcaption>统计 · 月度汇总 / 分类占比 / 每日趋势</figcaption></figure>
+            <figure class="tall"><img src="assets/qingzhang-budget.jpg" alt="青账预算页" loading="lazy" width="642" height="1419"><figcaption>预算 · 总额与分类额度按月独立</figcaption></figure>
+            <figure class="tall"><img src="assets/qingzhang-accounts.jpg" alt="青账账户管理" loading="lazy" width="642" height="1419"><figcaption>账户管理 · 资产 / 负债与实时余额</figcaption></figure>
+            <figure class="tall"><img src="assets/qingzhang-categories.jpg" alt="青账分类管理" loading="lazy" width="642" height="1419"><figcaption>分类管理 · 只停用不删除，历史分类保留</figcaption></figure>
+            <figure class="tall"><img src="assets/qingzhang-reconcile.jpg" alt="青账余额对账" loading="lazy" width="642" height="1419"><figcaption>余额对账 · 差额生成带批次号的调整记录</figcaption></figure>
+            <figure class="tall"><img src="assets/qingzhang-data.jpg" alt="青账导入与导出" loading="lazy" width="642" height="1419"><figcaption>导入与导出 · UTF-8 BOM / 指纹去重</figcaption></figure>
+            <figure class="tall"><img src="assets/qingzhang-tools.jpg" alt="青账工具页" loading="lazy" width="642" height="1419"><figcaption>工具 · 周期记账 / 账户互转 / 对账 / 数据</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="block reveal">
+          <h3>功能清单</h3>
+          <div class="feat"><span class="fi">01</span><div><b>流水与统计</b><p>收支记账、编辑删除、按日期分组与月份切换；列表小计、月度汇总、分类占比、预算已用五处数字同源。</p></div></div>
+          <div class="feat"><span class="fi">02</span><div><b>预算与账户</b><p>总预算与分类预算按月独立、跨月重置；资产 / 负债账户余额由流水实时聚合，信用卡还款资产负债同减而收支不变。</p></div></div>
+          <div class="feat"><span class="fi">03</span><div><b>分类与周期</b><p>分类只停用不删除，历史账目仍显示原分类；周期规则自动补记，唯一约束拦截重复入账。</p></div></div>
+          <div class="feat"><span class="fi">04</span><div><b>互转与对账</b><p>账户互转只改余额不计收支；输入实际余额生成调整记录，附批次号与来源备注，可按来源追溯。</p></div></div>
+          <div class="feat"><span class="fi">05</span><div><b>导入与导出</b><p>导出带 UTF-8 BOM 的 CSV，Excel 中文不乱码；导入按指纹去重，校验失败整批回滚，前后金额与条数闭合。</p></div></div>
+          <div class="feat"><span class="fi">06</span><div><b>离线与隐私</b><p>无网络权限，数据仅存应用私有目录；通过系统文件选择器备份，不申请存储权限，不上传任何数据。</p></div></div>
+        </div>
+        <div class="block reveal">
+          <h3>技术实现</h3>
+          <ul class="tech">
+            <li><b>分层架构</b>：Compose UI → ViewModel → 业务服务层 → DAO → SQLite；domain 层不依赖 Android API，5 组单元测试可离线运行。</li>
+            <li><b>金额精度</b>：原生 SQLiteOpenHelper 手写 SQL，金额统一以整数「分」存储与运算；7 张数据表、CHECK 约束、索引与事务保证一致性，杜绝浮点误差。</li>
+            <li><b>数字自洽</b>：余额、统计、预算全部由数据库聚合，不二次累加；改动任意一笔账目后，列表、小计、汇总、占比与预算同步更新。</li>
+            <li><b>叠加筛选</b>：关键词 / 日期 / 账户 / 分类 / 类型 / 金额 / 标签七条件动态 SQL，空值跳过、参数绑定防注入，空条件自动恢复本月全部账目。</li>
+            <li><b>导入指纹</b>：以日期、类型、金额分、账户、分类等字段生成 SHA-256 指纹，重复行跳过；CSV 转义保留逗号、引号与换行，混合导入逐行给出错误明细。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b data-count="7">0</b><span>条业务规则</span></div>
+      <div class="stat"><b data-count="21">0</b><span>条手工验收用例</span></div>
+      <div class="stat"><b data-count="7">0</b><span>张 SQLite 数据表</span></div>
+      <div class="stat"><b data-count="5">0</b><span>组单元测试</span></div>
+    </div>
+  </div>
+</section>
+
 <footer class="foot">
-  <p class="q">电子信息工程专业，擅长把复杂问题拆成可执行的架构并做到落地：从 AI 智能体的权限内核与混合推理、到已上线 App 的全栈开发与数据管线、再到 FPGA 上的 Verilog 硬件实现，追求完整闭环与细节质量。</p>
+  <p class="q">电子信息工程专业，擅长把复杂问题拆成可执行的架构并做到落地：从 AI 智能体的权限内核与混合推理、到已上线 App 的全栈开发与数据管线、再到离线记账 App 的数据一致性与 FPGA 上的 Verilog 硬件实现，追求完整闭环与细节质量。</p>
   <p class="sig"><b>韦光辉</b> · Project Portfolio · 2026</p>
 </footer>
 
